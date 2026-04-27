@@ -8,7 +8,7 @@ services:
       POSTGRES_PASSWORD: medhalalon_dev
       POSTGRES_DB: medhalalon
     ports:
-      - "5433:5432"
+      - "54322:5432"
     volumes:
       - medhalalon_pgdata:/var/lib/postgresql/data
 
