@@ -1,36 +1,71 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MedhaLalon.org
 
-## Getting Started
+> **Not Charity, But Empathy** — a guardianship ecosystem connecting talented students from low-income backgrounds with guardians who provide mentorship, advocacy, training, housing, counseling, and job placement.
 
-First, run the development server:
+Two user-facing roles (**Student**, **Guardian**) plus a hidden seeded **Admin** for verification, matching, and moderation. Bilingual (English / বাংলা) from day one. No AI / LLM — matching, recommendations, and risk detection are deterministic rule-based.
+
+## Stack
+
+- Next.js 16 (App Router) · TypeScript · Tailwind v4 · shadcn-style UI
+- NextAuth v5 (credentials, JWT session)
+- Prisma 6 + PostgreSQL
+- next-intl (cookie-based locale)
+
+## Getting started
 
 ```bash
+# 1. start Postgres
+docker compose up -d
+
+# 2. install deps + migrate + seed
+npm install
+npm run db:migrate
+npm run db:seed
+
+# 3. run dev server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Test accounts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The `db:seed` script creates these accounts:
 
-## Learn More
+| Role     | Email                      | Password      |
+| -------- | -------------------------- | ------------- |
+| Admin    | `admin@medhalalon.org`     | `admin123`    |
+| Student  | `ayesha@student.test`      | `student123`  |
+| Student  | `rakib@student.test`       | `student123`  |
+| Student  | `tanzina@student.test`     | `student123`  |
+| Guardian | `karim@guardian.test`      | `guardian123` |
+| Guardian | `shabana@guardian.test`    | `guardian123` |
 
-To learn more about Next.js, take a look at the following resources:
+Admin has no public signup — use the seeded account or seed your own by editing `prisma/seed.ts`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Scripts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Command              | What it does                          |
+| -------------------- | ------------------------------------- |
+| `npm run dev`        | Dev server                            |
+| `npm run build`      | Production build                      |
+| `npm run start`      | Run production build                  |
+| `npm run lint`       | ESLint                                |
+| `npm run typecheck`  | `tsc --noEmit`                        |
+| `npm run db:up`      | Start Postgres container              |
+| `npm run db:down`    | Stop Postgres container               |
+| `npm run db:migrate` | Apply Prisma migrations               |
+| `npm run db:seed`    | Seed admin + demo students/guardians  |
+| `npm run db:studio`  | Open Prisma Studio                    |
 
-## Deploy on Vercel
+## Environment
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+`.env` is created with sensible local defaults. For production set fresh values for:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `DATABASE_URL`
+- `NEXTAUTH_SECRET` / `AUTH_SECRET` (`openssl rand -base64 32`)
+- `NEXTAUTH_URL` / `AUTH_URL`
+
+## Localization
+
+Toggle EN ↔ বাংলা via the language switcher in the navbar/sidebar. The chosen locale is stored in the `medha-locale` cookie. All user-visible strings live in `messages/en.json` and `messages/bn.json`.

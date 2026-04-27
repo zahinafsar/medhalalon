@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: medhalalon-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: medhalalon
+      POSTGRES_PASSWORD: medhalalon_dev
+      POSTGRES_DB: medhalalon
+    ports:
+      - "5433:5432"
+    volumes:
+      - medhalalon_pgdata:/var/lib/postgresql/data
+
+volumes:
+  medhalalon_pgdata:
